@@ -1,0 +1,54 @@
+
+============================================================
+  data.xlsx (with collinear)
+  Features: 21  |  N: 97  |  Sites: 9
+============================================================
+  Fold 1: test=[np.int64(53)]  |  R2=-0.0491  RMSE=28.98  MAE=11.48
+  Fold 2: test=[np.int64(221), np.int64(247)]  |  R2=+0.7955  RMSE=15.36  MAE=11.45
+  Fold 3: test=[np.int64(61), np.int64(845)]  |  R2=-0.3618  RMSE=5.62  MAE=3.71
+  Fold 4: test=[np.int64(215), np.int64(252)]  |  R2=-0.9192  RMSE=8.10  MAE=6.28
+  Fold 5: test=[np.int64(224), np.int64(389)]  |  R2=+0.2552  RMSE=9.01  MAE=8.11
+  --------------------------------------------------
+  Mean  R2  = -0.0559  ± 0.5763
+  Mean  RMSE = 13.41  ± 8.42 kPa
+  Mean  MAE  = 8.21  ± 3.01 kPa
+
+  Top-10 Feature Importances:
+     1. log10_sp' (kPa)                0.3047
+     2. sp' (kPa)                      0.2602
+     3. log10_qt (kPa)                 0.1232
+     4. qt (kPa)                       0.1077
+     5. LI                             0.0364
+     6. su_test_VST                    0.0257
+     7. St                             0.0238
+     8. Bq                             0.0183
+     9. u2 (kPa)                       0.0155
+    10. PC1                            0.0139
+
+============================================================
+  data_no_collinear.xlsx
+  Features: 18  |  N: 97  |  Sites: 9
+============================================================
+  Fold 1: test=[np.int64(53)]  |  R2=-0.0899  RMSE=29.16  MAE=12.74
+  Fold 2: test=[np.int64(221), np.int64(247)]  |  R2=+0.8012  RMSE=15.04  MAE=11.03
+  Fold 3: test=[np.int64(61), np.int64(845)]  |  R2=-0.3202  RMSE=5.41  MAE=3.63
+  Fold 4: test=[np.int64(215), np.int64(252)]  |  R2=-0.7061  RMSE=7.86  MAE=5.90
+  Fold 5: test=[np.int64(224), np.int64(389)]  |  R2=+0.2314  RMSE=9.31  MAE=8.02
+  --------------------------------------------------
+  Mean  R2  = -0.0167  ± 0.5106
+  Mean  RMSE = 13.36  ± 8.51 kPa
+  Mean  MAE  = 8.26  ± 3.31 kPa
+
+  Top-10 Feature Importances:
+     1. sp' (kPa)                      0.3066
+     2. log10_sp' (kPa)                0.2533
+     3. log10_qt (kPa)                 0.1260
+     4. qt (kPa)                       0.1125
+     5. LI                             0.0393
+     6. su_test_VST                    0.0262
+     7. St                             0.0250
+     8. Bq                             0.0212
+     9. PC1                            0.0166
+    10. u2 (kPa)                       0.0157
+
+Results saved to: C:\Users\Reed\Desktop\ML for Soft Clay\Preliminary Modelling Trial\results.txt

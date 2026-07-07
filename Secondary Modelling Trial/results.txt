@@ -1,0 +1,216 @@
+=== clean_data.py ===
+Loaded: 470 rows, 21 columns
+Dropped leak column: su(mob)/sv'
+Dropped leak column: su(mob)/sp'
+Created log10_qt (kPa)
+Created log10_sv' (kPa)
+Created log10_sp' (kPa)
+Created log10_sv (kPa)
+Created log10_su(mob) (kPa)
+Rows: 470 -> 470 (deleted 0)
+
+Final columns (24):
+  [0] LL (%)
+  [1] PI (%)
+  [2] LI
+  [3] sv' (kPa)
+  [4] sp' (kPa)
+  [5] St
+  [6] Bq
+  [7] (qt-sv)/sv'
+  [8] (qt-u2)/sv'
+  [9] OCR
+  [10] w (%)
+  [11] qt (kPa)
+  [12] sv (kPa)
+  [13] u2 (kPa)
+  [14] su_test_CAUC
+  [15] su_test_DSS
+  [16] su_test_UC
+  [17] su_test_VST
+  [18] log10_qt (kPa)
+  [19] log10_sv' (kPa)
+  [20] log10_sp' (kPa)
+  [21] log10_sv (kPa)
+  [22] su(mob) (kPa)
+  [23] log10_su(mob) (kPa)
+
+Saved cleaned data to: C:\Users\Reed\Desktop\ML for Soft Clay\Secondary Modelling Trial\data_cleaned.xlsx
+Shape: (470, 24)
+
+=== rf_baseline.py ===
+Features: 22  |  Samples: 470
+
+RandomForestRegressor defaults:
+  n_estimators=100, max_depth=None
+  min_samples_split=2, min_samples_leaf=1
+  max_features=1.0, bootstrap=True
+
+============================================================
+Per-fold R2 (log10 scale)
+============================================================
+  Fold 1: R2 = 0.8721
+  Fold 2: R2 = 0.8256
+  Fold 3: R2 = 0.8776
+  Fold 4: R2 = 0.8281
+  Fold 5: R2 = 0.8498
+  ----------------------------------------
+  Overall R2 (log10) = 0.8516
+
+============================================================
+Original scale metrics (kPa) - back-transformed from log10
+============================================================
+  Fold 1: RMSE =  10.31 kPa  |  MAE =   5.97 kPa
+  Fold 2: RMSE =   8.02 kPa  |  MAE =   5.32 kPa
+  Fold 3: RMSE =   9.60 kPa  |  MAE =   5.35 kPa
+  Fold 4: RMSE =   9.27 kPa  |  MAE =   5.89 kPa
+  Fold 5: RMSE =  23.33 kPa  |  MAE =   9.19 kPa
+  ----------------------------------------
+  Overall RMSE = 13.37 kPa
+  Overall MAE  = 6.34 kPa
+
+============================================================
+Feature Importance (descending)
+============================================================
+   1. qt (kPa)                   0.2926  #############################
+   2. log10_qt (kPa)             0.2924  #############################
+   3. log10_sp' (kPa)            0.1334  #############
+   4. sp' (kPa)                  0.1329  #############
+   5. PI (%)                     0.0215  ##
+   6. (qt-sv)/sv'                0.0142  #
+   7. u2 (kPa)                   0.0142  #
+   8. w (%)                      0.0137  #
+   9. LI                         0.0133  #
+  10. St                         0.0122  #
+  11. (qt-u2)/sv'                0.0110  #
+  12. Bq                         0.0098  
+  13. OCR                        0.0083  
+  14. LL (%)                     0.0066  
+  15. log10_sv' (kPa)            0.0058  
+  16. sv' (kPa)                  0.0053  
+  17. sv (kPa)                   0.0041  
+  18. log10_sv (kPa)             0.0037  
+  19. su_test_VST                0.0019  
+  20. su_test_UC                 0.0017  
+  21. su_test_CAUC               0.0010  
+  22. su_test_DSS                0.0006  
+
+=== rf_tuning.py ===
+Data: 470 samples, 22 features
+
+============================================================
+STEP 1: n_estimators
+============================================================
+  n_estimators=100 ... R2=0.8516
+  n_estimators=200 ... R2=0.8522
+  n_estimators=300 ... R2=0.8521
+  n_estimators=500 ... R2=0.8521
+  => Best: n_estimators=200 (R2=0.8522)
+
+============================================================
+STEP 2: max_depth
+============================================================
+  max_depth=5 ... R2=0.8381
+  max_depth=10 ... R2=0.8514
+  max_depth=15 ... R2=0.8527
+  max_depth=20 ... R2=0.8523
+  max_depth=None ... R2=0.8522
+  => Best: max_depth=15 (R2=0.8527)
+
+============================================================
+STEP 3: min_samples_leaf x min_samples_split
+============================================================
+  min_samples_leaf=1, min_samples_split=2 ... R2=0.8527
+  min_samples_leaf=1, min_samples_split=5 ... R2=0.8517
+  min_samples_leaf=1, min_samples_split=10 ... R2=0.8477
+  min_samples_leaf=3, min_samples_split=2 ... R2=0.8541
+  min_samples_leaf=3, min_samples_split=5 ... R2=0.8541
+  min_samples_leaf=3, min_samples_split=10 ... R2=0.8509
+  min_samples_leaf=5, min_samples_split=2 ... R2=0.8481
+  min_samples_leaf=5, min_samples_split=5 ... R2=0.8481
+  min_samples_leaf=5, min_samples_split=10 ... R2=0.8481
+  min_samples_leaf=10, min_samples_split=2 ... R2=0.8370
+  min_samples_leaf=10, min_samples_split=5 ... R2=0.8370
+  min_samples_leaf=10, min_samples_split=10 ... R2=0.8370
+  => Best: min_samples_leaf=3, min_samples_split=2 (R2=0.8541)
+
+============================================================
+STEP 4: max_features
+============================================================
+  max_features=0.5 ... R2=0.8547
+  max_features=0.7 ... R2=0.8533
+  max_features=sqrt ... R2=0.8524
+  max_features=log2 ... R2=0.8524
+  => Best: max_features=0.5 (R2=0.8547)
+
+============================================================
+FINAL SUMMARY
+============================================================
+  Running final evaluation with best params ... R2=0.8547, RMSE=13.27 kPa, MAE=6.38 kPa
+
+Saved tuning results to: C:\Users\Reed\Desktop\ML for Soft Clay\Secondary Modelling Trial\rf_tuning_results.xlsx
+Total sheets: 26
+
+Best Parameters:
+  n_estimators = 200
+  max_depth = 15
+  min_samples_leaf = 3
+  min_samples_split = 2
+  max_features = 0.5
+
+Final CV Metrics (best params):
+  R2 (log10) = 0.8547
+  RMSE       = 13.27 kPa
+  MAE        = 6.38 kPa
+
+=== train_and_save_model.py ===
+Training on 470 samples, 22 features
+Model trained.
+Model saved to: C:\Users\Reed\Desktop\ML for Soft Clay\Secondary Modelling Trial\rf_model.pkl
+Metadata saved to: C:\Users\Reed\Desktop\ML for Soft Clay\Secondary Modelling Trial\rf_model_meta.pkl
+
+Feature Importance (descending):
+   1. log10_qt (kPa)             0.2621  ##########################
+   2. qt (kPa)                   0.2522  #########################
+   3. log10_sp' (kPa)            0.1717  #################
+   4. sp' (kPa)                  0.1606  ################
+   5. u2 (kPa)                   0.0358  ###
+   6. PI (%)                     0.0144  #
+   7. (qt-sv)/sv'                0.0116  #
+   8. (qt-u2)/sv'                0.0104  #
+   9. St                         0.0098  
+  10. LI                         0.0098  
+  11. w (%)                      0.0094  
+  12. OCR                        0.0091  
+  13. Bq                         0.0085  
+  14. sv' (kPa)                  0.0078  
+  15. LL (%)                     0.0077  
+  16. log10_sv' (kPa)            0.0059  
+  17. log10_sv (kPa)             0.0050  
+  18. sv (kPa)                   0.0050  
+  19. su_test_VST                0.0020  
+  20. su_test_UC                 0.0007  
+  21. su_test_CAUC               0.0003  
+  22. su_test_DSS                0.0001  
+
+============================================================
+Sanity check: predicting on training data
+============================================================
+Loaded new data: 470 rows, 24 columns
+  Created log10_qt (kPa)
+  Created log10_sv' (kPa)
+  Created log10_sp' (kPa)
+  Created log10_sv (kPa)
+Predicted su(mob) for 470 samples
+  Range: 5.76 ~ 157.50 kPa
+  Mean:  31.12 kPa
+
+Training data self-prediction (optimistic -- model has seen this data):
+  R2    = 0.9141
+  RMSE  = 8.06 kPa
+  MAE   = 3.30 kPa
+
+============================================================
+Done. Model is ready for new data.
+Usage: su_predictions = predict_new('path/to/new_data.xlsx', output_path='results.xlsx')
+============================================================
